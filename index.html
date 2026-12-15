@@ -57,7 +57,7 @@ nav ul a:hover::after{width:100%}
 /* hero */
 .hero{padding:90px 0 80px}
 .hero-grid{display:grid;grid-template-columns:1.2fr .95fr;gap:56px;align-items:center}
-.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(58px,9vw,118px);line-height:.95;letter-spacing:-.03em;margin-bottom:18px}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(50px,7.4vw,96px);line-height:.95;letter-spacing:-.03em;margin-bottom:18px}
 .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60px) rotate(8deg);animation:drop .7s cubic-bezier(.2,1.4,.4,1) forwards}
 .hero h1 .ch.bl{color:var(--blue)}
 .hero h1 .ch.done{opacity:1;transform:none;animation:none;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
@@ -237,6 +237,43 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .js .rv,.js .row{opacity:1;transform:none}
   .hook q span{background-size:100% 30%}
 }
+/* name never splits mid-word */
+.hero h1 .word{display:inline-block;white-space:nowrap}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc-item{padding:32px 28px;border-radius:24px;background:#fff;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .3s,border-color .3s}
+.svc-item:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--blue);box-shadow:0 26px 50px -30px rgba(36,86,232,.55)}
+.svc-item .no{display:inline-block;font-family:var(--serif);font-weight:800;font-size:15px;color:var(--blue);background:var(--sky);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.svc-item h3{font-family:var(--serif);font-weight:800;font-size:26px;margin-bottom:8px}
+.svc-item p{color:var(--muted)}
+/* ad copy samples */
+.tabs{display:inline-flex;gap:4px;padding:6px;border-radius:999px;background:var(--sky);margin-bottom:28px}
+.tab{border:0;background:none;padding:11px 22px;border-radius:999px;font:600 15px var(--sans);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.tab:hover{transform:translateY(-1px)}
+.tab.on{background:var(--ink);color:var(--paper)}
+.panel{display:none;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+.panel.on{display:grid;animation:panelIn .5s cubic-bezier(.2,1,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}}
+.adx{background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px;transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .3s}
+.adx:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(10,31,68,.45)}
+.adx-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.adx-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:var(--paper);font-family:var(--serif);font-weight:800}
+.adx-top b{display:block;font-size:14px}
+.adx-top span{font-size:12px;color:var(--muted)}
+.adx h3{font-family:var(--serif);font-weight:800;font-size:22px;line-height:1.25;margin-bottom:12px}
+.adx-body{position:relative;max-height:9.5em;overflow:hidden;transition:max-height .6s cubic-bezier(.2,1,.3,1)}
+.adx-body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5em;background:linear-gradient(rgba(255,255,255,0),#fff);transition:opacity .3s}
+.adx.open .adx-body{max-height:60em}
+.adx.open .adx-body::after{opacity:0}
+.adx-body p{font-size:15.5px;margin-bottom:10px}
+.adx-body ul{list-style:none;margin-top:6px}
+.adx-body li{position:relative;padding-left:28px;font-size:15px;margin-bottom:6px}
+.adx-body li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--blue)}
+.adx-body li::after{content:"";position:absolute;left:6px;top:7px;width:6px;height:9px;border:solid var(--paper);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.more{margin-top:12px;border:0;background:none;padding:0 0 2px;font:600 14px var(--sans);color:var(--blue);border-bottom:2px solid var(--sky);cursor:pointer;transition:border-color .25s}
+.more:hover{border-color:var(--blue)}
+@media (max-width:900px){.svc,.panel.on{grid-template-columns:1fr}.tabs{display:flex;width:100%}.tab{flex:1;padding:11px 10px}}
+@media (max-width:430px){.hl{grid-template-columns:1fr}.hl-item .num{font-size:44px}.adx{padding:20px}}
 </style>
 </head>
 <body>
@@ -249,9 +286,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <a href="#top" class="brand"><b></b>Syeda Zahra</a>
     <ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#ads">Ad copy</a></li>
       <li><a href="#results">Results</a></li>
       <li><a href="#method">Method</a></li>
-      <li><a href="#brief">Brief</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -328,6 +366,78 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <p>Landing-page copy and creative that took a high-CPC account to efficient scale.</p>
         <a class="live" href="https://olavitaskin.com" target="_blank" rel="noopener">olavitaskin.com ↗</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow rv">What I write</div>
+    <h2 class="rv">Direct-response copy, <em>end to end.</em></h2>
+    <div class="svc">
+      <div class="svc-item rv"><span class="no">01</span><h3>Ad copy</h3><p>Hooks, primary text and UGC scripts for Meta and other paid social, tested angle by angle.</p></div>
+      <div class="svc-item rv" style="--d:.08s"><span class="no">02</span><h3>Email copywriting</h3><p>Direct-response emails that carry the same angles and proof from the ad through to the sale.</p></div>
+      <div class="svc-item rv" style="--d:.16s"><span class="no">03</span><h3>Direct-response copywriting</h3><p>Advertorials, pre-sell and landing pages, and creative briefs for editors, designers and UGC creators.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ads">
+  <div class="wrap">
+    <div class="eyebrow rv">Ad copy samples</div>
+    <h2 class="rv">Ads I've <em>written.</em></h2>
+    <div class="tabs rv" role="tablist"><button class="tab on" type="button" data-p="p-olavita">Olavita Skin</button><button class="tab" type="button" data-p="p-rejuva">RejuvaCare</button></div>
+    <div class="panel on" id="p-olavita">
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">O</div><div><b>Olavita Skin</b><span>Sponsored · Ad copy 1</span></div></div>
+        <h3>🧴 Your skin is aging faster than it should.</h3>
+        <div class="adx-body"><p>Fine lines, dullness, sagging — these don't just happen overnight. But most people wait until they're deep in the damage before doing something about it.</p><p>Olavita's clinical-grade serum works at the cellular level. Botulinum toxin complex, hyaluronic acid, collagen, and vitamin C. The same ingredients used in professional treatments, delivered straight to your door.</p><p>350,000+ customers. FDA-registered facility. Results you can actually see.</p><p>👉 Try Olavita today. Your skin will thank you in 30 days.</p><ul><li>Clinically formulated</li><li>Anti-aging + hydration in one</li><li>FDA-registered facility</li><li>350,000+ happy customers</li><li>Ships to your door</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">O</div><div><b>Olavita Skin</b><span>Sponsored · Ad copy 2</span></div></div>
+        <h3>⏳ You can't stop aging. But you can slow what it does to your skin.</h3>
+        <div class="adx-body"><p>Most skincare brands sell you water in a fancy bottle. Olavita is different. Our Liquid Solution Serum is packed with active ingredients that actually penetrate the skin: hyaluronic acid for deep hydration, collagen for firmness, vitamin C for brightness, and a botulinum toxin complex that visibly smooths fine lines.</p><p>Clinical-grade. Professional results. No appointment needed.</p><p>Join 350,000+ customers who stopped guessing and started seeing real change.</p><ul><li>Targets fine lines, dullness + sagging</li><li>Deep-penetrating formula</li><li>Clinical-grade actives</li><li>Easy daily routine</li><li>FDA-registered</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">O</div><div><b>Olavita Skin</b><span>Sponsored · Ad copy 3</span></div></div>
+        <h3>😩 Tired of spending money on skincare that does nothing?</h3>
+        <div class="adx-body"><p>You deserve better than empty promises. Olavita's Liquid Solution Serum was developed with the same science behind clinic treatments: botulinum toxin complex to relax fine lines, hyaluronic acid to lock in moisture, collagen to restore elasticity, and vitamin C to brighten and protect.</p><p>Real results. Real ingredients. Real science.</p><p>350,000+ customers switched to Olavita. Ready to see why?</p><ul><li>Visible results in weeks</li><li>Professional-grade formula</li><li>No fillers, no fluff</li><li>FDA-registered facility</li><li>Free shipping</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">O</div><div><b>Olavita Skin</b><span>Sponsored · Ad copy 4</span></div></div>
+        <h3>✨ What if your skincare actually worked?</h3>
+        <div class="adx-body"><p>Not just moisturized your face for an hour. Actually worked. Reduced fine lines. Restored firmness. Gave you that healthy glow you had years ago.</p><p>That's what Olavita was built for. Clinical actives. Expert formulation. 350,000+ people proving it every single day.</p><p>Stop settling. Start glowing.</p><ul><li>Botulinum toxin complex</li><li>Hyaluronic acid + collagen</li><li>Vitamin C brightening</li><li>Intense Eye Revive formula available</li><li>90-day results or your money back</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+    </div>
+    <div class="panel" id="p-rejuva">
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">R</div><div><b>RejuvaCare</b><span>Sponsored · Ad copy 1</span></div></div>
+        <h3>🦵 Knee pain is stealing your life. You don't have to accept that.</h3>
+        <div class="adx-body"><p>Every step hurts. You avoid the stairs. You skip the walks. You say "I'm fine" when you're not.</p><p>RejuvaCare's Triple Method Knee Massager combines heat, compression, and vibration to target the root of your pain. No prescriptions. No injections. No surgery.</p><p>Just relief. From your couch.</p><p>400,000+ customers. 90-day return policy. Free shipping.</p><ul><li>Triple Method technology</li><li>Heat + compression + vibration</li><li>Drug-free pain relief</li><li>Science-backed design</li><li>90-day return policy</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">R</div><div><b>RejuvaCare</b><span>Sponsored · Ad copy 2</span></div></div>
+        <h3>🦶 Foot pain in the morning is not something you just "live with."</h3>
+        <div class="adx-body"><p>That sharp, stabbing feeling when you take your first steps doesn't have to be your normal. FootRenew by RejuvaCare was developed by health professionals to tackle foot pain at the source. Portable, effective, and backed by 400,000+ customers who got their mornings back.</p><p>No pills. No doctor visits. Just results.</p><ul><li>Health expert developed</li><li>Drug-free relief</li><li>Works for plantar fasciitis, soreness + fatigue</li><li>90-day return policy</li><li>Free fast shipping</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">R</div><div><b>RejuvaCare</b><span>Sponsored · Ad copy 3</span></div></div>
+        <h3>😤 You've tried painkillers. You've tried rest. The pain keeps coming back.</h3>
+        <div class="adx-body"><p>Chronic joint and muscle pain doesn't respond to quick fixes. You need a solution that works with your body. Not against it.</p><p>RejuvaCare's wellness devices use science-backed technology: red light therapy, neuromuscular stimulation, and targeted compression. Natural. Non-invasive. Built by health professionals.</p><p>400,000+ people chose RejuvaCare over another pill. Here's why.</p><ul><li>Professional-grade technology</li><li>No drugs, no invasive procedures</li><li>Multiple pain solutions in one brand</li><li>90-day return policy</li><li>Free shipping on all orders</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
+      <article class="adx rv">
+        <div class="adx-top"><div class="adx-av">R</div><div><b>RejuvaCare</b><span>Sponsored · Ad copy 4</span></div></div>
+        <h3>🚨 Stop managing pain. Start eliminating it.</h3>
+        <div class="adx-body"><p>Whether it's your knees, feet, back, legs, or shoulders, RejuvaCare has a clinically designed solution built for active adults who refuse to slow down.</p><p>Red light therapy. Compression massagers. Joint supplements. All developed by health experts. All backed by 400,000+ verified customers.</p><p>Your body deserves real care. Not just another painkiller.</p><ul><li>Knee, foot, back + leg solutions</li><li>Science-backed devices</li><li>90-day money-back guarantee</li><li>Health expert developed</li><li>Ships free, fast</li></ul></div>
+        <button class="more" type="button">Read full copy</button>
+      </article>
     </div>
   </div>
 </section>
@@ -440,10 +550,29 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   document.getElementById('y').textContent = new Date().getFullYear();
 
   var nm = document.getElementById('name'), txt = nm.textContent; nm.textContent = '';
-  txt.split('').forEach(function(c, i){
-    var s = document.createElement('span'); s.className = 'ch'; s.textContent = c === ' ' ? String.fromCharCode(160) : c;
-    s.style.animationDelay = (0.2 + i * 0.06) + 's'; if (i > 5) s.classList.add('bl'); nm.appendChild(s);
-    s.addEventListener('animationend', function(){ s.classList.add('done'); });
+  var k = 0;
+  txt.split(' ').forEach(function(word, wi){
+    if (wi > 0) nm.appendChild(document.createTextNode(' '));
+    var wd = document.createElement('span'); wd.className = 'word'; nm.appendChild(wd);
+    word.split('').forEach(function(c){
+      var s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+      s.style.animationDelay = (0.2 + k * 0.06) + 's'; if (wi > 0) s.classList.add('bl'); wd.appendChild(s); k++;
+      s.addEventListener('animationend', function(){ s.classList.add('done'); });
+    });
+  });
+
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('on', x === t); });
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id === t.dataset.p); });
+      document.querySelectorAll('#' + t.dataset.p + ' .rv').forEach(function(x){ x.classList.add('in'); });
+    });
+  });
+  document.querySelectorAll('.adx .more').forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = b.closest('.adx'); c.classList.toggle('open');
+      b.textContent = c.classList.contains('open') ? 'Show less' : 'Read full copy';
+    });
   });
 
   function typer(el, words, speed, hold){
@@ -457,7 +586,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       else { del = false; wi = (wi + 1) % words.length; setTimeout(tick, 300); }
     })();
   }
-  typer(document.getElementById('typed'), ['hooks', 'scripts', 'advertorial copy', 'briefs for editors', 'UGC scripts'], 75, 1500);
+  typer(document.getElementById('typed'), ['hooks', 'ad copy', 'email copy', 'advertorials', 'UGC scripts'], 75, 1500);
   typer(document.getElementById('adtext'), [String.fromCharCode(34) + "Why your knee pain isn't actually caused by your knee" + String.fromCharCode(34)], 45, 4000);
 
   function count(n){
